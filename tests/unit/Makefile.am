@@ -26,6 +26,10 @@ if HAVE_FVAD
 AM_CFLAGS += -DSWITCH_HAVE_FVAD
 endif
 
+if ENABLE_LIBVPX
+AM_CFLAGS += -DSWITCH_HAVE_VPX
+endif
+
 TESTS = $(noinst_PROGRAMS)
 
 bin_PROGRAMS = $(examples)

@@ -707,6 +707,8 @@ FST_CORE_BEGIN("./conf")
 		}
 		FST_TEST_END()
 
+#ifdef SWITCH_HAVE_VPX
+		/* switch_img_alloc() returns NULL when FreeSWITCH is built without libvpx, so this test needs a build with libvpx. */
 		FST_TEST_BEGIN(test_switch_img_patch_rgb)
 		{
 			/* Odd sizes on purpose: exercise the SIMD remainder paths inside libyuv. */
@@ -827,6 +829,7 @@ FST_CORE_BEGIN("./conf")
 			}
 		}
 		FST_TEST_END()
+#endif
 	}
 	FST_SUITE_END()
 }
